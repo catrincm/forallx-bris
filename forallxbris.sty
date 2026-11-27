@@ -520,6 +520,10 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 % Truth-table scope braces. Use \tikzmarknode in a table header to name
 % formula parts, then draw blue braces and green truth-value arrows in an
 % overlay tikzpicture.
+% Keep remembered-position annotations on the same page as their formula/table.
+\NewDocumentEnvironment{scopeexample}{}
+  {\par\noindent\begin{minipage}{\linewidth}}
+  {\end{minipage}\par}
 \newlength{\scopebracedepthunit}
 \setlength{\scopebracedepthunit}{5pt}
 

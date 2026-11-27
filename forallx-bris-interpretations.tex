@@ -197,6 +197,7 @@ Recall the truth rule for $\eif$:
 \end{center}
 
 So we can see:
+\begin{scopeexample}
 \[\begin{array}{c|def}
 	&\tikzmarknode{Ha}{Ha}&\tikzmarknode{if}{\eif} &\tikzmarknode{Ca}{Ca}\\[3\scopebracedepthunit]\hline
 	\truthrowstart{truthline}\model &\false&\TTbf{\true}&\true\\\hline
@@ -207,9 +208,11 @@ So we can see:
 	\scopefitbracewithcoordinate{Ha}{Ca}{if}[2]
 	\trutharrows{truthline}{Ha_brace,Ca_brace,if_brace}
 \end{tikzpicture}
+\end{scopeexample}
 
 Observe that the truth value of $Ca$ is irrelevant here: once you know that $Ha$ is false, you can write $\true$. This observation is important. 
 
+\begin{scopeexample}
 \[\begin{array}{c|def}
 	&\tikzmarknode{Ha}{Ha}&\tikzmarknode{if}{\eif} &\tikzmarknode{Ca}{Ca}\\[3\scopebracedepthunit]\hline
 	\truthrowstart{truthline}\model &\false&\TTbf{\true}&\TTcross\\\hline
@@ -220,6 +223,7 @@ Observe that the truth value of $Ca$ is irrelevant here: once you know that $Ha$
 	\scopefitbracewithcoordinate{Ha}{Ca}{if}[2]
 	\trutharrows{truthline}{Ha_brace,Ca_brace,if_brace}
 \end{tikzpicture}
+\end{scopeexample}
 
 A closely related observation is that if $Ha$ is false, then you don't need to consult the truth value of $Ca$ to determine the truth value for $Ha\eand Ca$. 
 		\begin{center}
@@ -232,6 +236,7 @@ A closely related observation is that if $Ha$ is false, then you don't need to c
 	\end{tabular}
 \end{center}
 
+\begin{scopeexample}
 \[\begin{array}{c|def}
 	&\tikzmarknode{Ha}{Ha}&\tikzmarknode{and}{\eand} &\tikzmarknode{Ca}{Ca}\\[3\scopebracedepthunit]\hline
 	\truthrowstart{truthline}\model &\false&\TTbf{\false}&\TTcross\\\hline
@@ -242,12 +247,14 @@ A closely related observation is that if $Ha$ is false, then you don't need to c
 	\scopefitbracewithcoordinate{Ha}{Ca}{and}[2]
 	\trutharrows{truthline}{Ha_brace,Ca_brace,and_brace}
 \end{tikzpicture}
+\end{scopeexample}
 
 \section{Universal quantifier}
 What about $\forall x (Hx\eif Cx)$? This would symbolise \begin{samplesent}
 \item 	Everyone who has horns is looking at a computer.
 \end{samplesent}
 
+\begin{scopeexample}
 \[\begin{array}{deeeeef}
 \tikzmarknode{all}{\forall} &\tikzmarknode{x}{x} &\tikzmarknode{lpar}{(}&\tikzmarknode{Hx}{Hx}&\tikzmarknode{if}{\eif} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{)}\\[3\scopebracedepthunit]
 \end{array}\]
@@ -257,10 +264,12 @@ What about $\forall x (Hx\eif Cx)$? This would symbolise \begin{samplesent}
 	\scopefitbracewithcoordinate{lpar}{rpar}{if}[2]
 	\scopefitbracewithcoordinate{all}{rpar}{all}[3]
 \end{tikzpicture}
+\end{scopeexample}
 
 The idea we've applied so far is  to determine the truth value of complex sentences by applying the rules for each connective to its constituent parts. The idea then is that we apply the rule for $\forall x$ to the value calculated for $(Hx\eif Cx)$. But $Hx\eif Cx$ doesn't get a fixed truth value on the model because the model doesn't specify who `$x$' is, and indeed that's important. It's important that the reference of $x$ can vary. 
 
 To evaluate $Hx\eif Cx$, then we will need  an additional component: a variable assignment. This will specify the referent of the variables. Here we only care about the variable $x$, so we just need to specify who $x$ is, for example, $x\mapsto \text{Alice}$. We can then evaluate $Hx\eif Cx$ on this variable assignment. 
+\begin{scopeexample}
 \[\begin{array}{c|deeeef}
 	&\tikzmarknode{lpar}{}&\tikzmarknode{Hx}{Hx}&\tikzmarknode{if}{\eif} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{}\\[3\scopebracedepthunit]\hline
 	\truthrowstart{truthline}\model \text{ under } x\mapsto \text{Alice}&&\false&\true&\TTcross
@@ -271,8 +280,10 @@ To evaluate $Hx\eif Cx$, then we will need  an additional component: a variable 
 	\scopefitbracewithcoordinate{lpar}{rpar}{if}[2]
 	\trutharrows{truthline}{Hx_brace,Cx_brace,if_brace}
 \end{tikzpicture}
+\end{scopeexample}
 Now, to evaluate $\forall x(Hx\eif Cx)$ we need to consider not only this variable assignment, but all the possible assignments of objects to the variable $x$. In this model, there are four:
-	\[\begin{array}{cc|deeef}
+	\begin{scopeexample}
+\[\begin{array}{cc|deeef}
 		&&\tikzmarknode{lpar}{}&\tikzmarknode{Hx}{Hx}&\tikzmarknode{if}{\eif} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{}\\[3\scopebracedepthunit]\hline
 		\truthrowstart{truthline}\model &x&&&&&\\
 & \text{Alice}&&\false&\true&\TTcross&\\\varassigncline{2-7}
@@ -286,10 +297,12 @@ Now, to evaluate $\forall x(Hx\eif Cx)$ we need to consider not only this variab
 	\scopefitbracewithcoordinate{lpar}{rpar}{if}[2]
 	\trutharrows{truthline}{Hx_brace,Cx_brace,if_brace}
 \end{tikzpicture}
+\end{scopeexample}
 
 When $x\mapsto$Bob, makes $Hx\eif Cx$ false. This means $\forall x(Hx\eif Cx)$ is false in $\model$. There is some assignment of an object in the domain to the variable $x$ on which $Hx\eif Cx$  is false. 
 
 We need to consider different variable assignments at the point of evaluating a quantifier. In the quantified $\forall x$, we will list the options of assignments of objects to $x$ underneath the $x$, and then write the truth value of $\forall x(Hx\eif Cx)$ underneath the quantifier: 
+\begin{scopeexample}
 \[\begin{array}{c|deeeeef}
 &\tikzmarknode{all}{\forall} &\tikzmarknode{x}{x} &\tikzmarknode{lpar}{(}&\tikzmarknode{Hx}{Hx}&\tikzmarknode{if}{\eif} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{)}\\[4\scopebracedepthunit]\hline
 \truthrowstart{truthline}\model &\TTbf{\false} &	\\\varassigncline{3-8} 
@@ -305,6 +318,7 @@ We need to consider different variable assignments at the point of evaluating a 
 	\scopefitbracewithcoordinate{all}{rpar}{all}[3]
 	\trutharrows{truthline}{Hx_brace,Cx_brace,if_brace,all_brace,x}
 \end{tikzpicture}
+\end{scopeexample}
 
 Since we only need to consider the variable assignment $x\mapsto\text{Bo}$ to show that it is false, we could just give:
 \[\begin{array}{c|deeeeef}
@@ -342,6 +356,7 @@ What about $\exists x (Sx\eand Cx)$? This would symbolise \begin{samplesent}
 	\item 	Some sword carrier is looking at a computer.
 \end{samplesent}
 
+\begin{scopeexample}
 \[\begin{array}{deeeeef}
 	\tikzmarknode{exists}{\exists} &\tikzmarknode{x}{x} &\tikzmarknode{lpar}{(}&\tikzmarknode{Sx}{Sx}&\tikzmarknode{and}{\eand} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{)}\\[3\scopebracedepthunit]
 \end{array}\]
@@ -351,6 +366,7 @@ What about $\exists x (Sx\eand Cx)$? This would symbolise \begin{samplesent}
 	\scopefitbracewithcoordinate{lpar}{rpar}{and}[2]
 	\scopefitbracewithcoordinate{exists}{rpar}{exists}[3]
 \end{tikzpicture}
+\end{scopeexample}
 
 Just like for the universal quantifier, we need to consider possible assignments of objects from the domain to the variable $x$. 
 Here is the clause for $\exists$:
@@ -359,6 +375,7 @@ Here is the clause for $\exists$:
 \end{itemize}
 
 
+\begin{scopeexample}
 \[\begin{array}{c|deeeeef}
 	&\tikzmarknode{exists}{\exists} &\tikzmarknode{x}{x} &\tikzmarknode{lpar}{(}&\tikzmarknode{Sx}{Sx}&\tikzmarknode{and}{\eand} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{)}\\[4\scopebracedepthunit]\hline
 	\truthrowstart{truthline}\model &\TTbf{\true} &	\\\varassigncline{3-8} 
@@ -374,8 +391,10 @@ Here is the clause for $\exists$:
 	\scopefitbracewithcoordinate{exists}{rpar}{exists}[3]
 	\trutharrows{truthline}{Sx_brace,Cx_brace,and_brace,exists_brace,x}
 \end{tikzpicture}
+\end{scopeexample}
 
 Since we only need to consider the variable assignment $x\mapsto\text{Al}$ we could just give:
+\begin{scopeexample}
 \[\begin{array}{c|deeeeef}
 	&\tikzmarknode{exists}{\exists} &\tikzmarknode{x}{x} &\tikzmarknode{lpar}{(}&\tikzmarknode{Sx}{Sx}&\tikzmarknode{and}{\eand} &\tikzmarknode{Cx}{Cx}&\tikzmarknode{rpar}{)}\\[4\scopebracedepthunit]\hline
 	\truthrowstart{truthline}\model &\TTbf{\true} &	\\\varassigncline{3-8} 
@@ -391,6 +410,7 @@ Since we only need to consider the variable assignment $x\mapsto\text{Al}$ we co
 	\scopefitbracewithcoordinate{exists}{rpar}{exists}[3]
 	\trutharrows{truthline}{Sx_brace,Cx_brace,and_brace,exists_brace,x}
 \end{tikzpicture}
+\end{scopeexample}
 
 But if the model makes $\exists x \metaX$ false, then you can only see that by checking every instance, so need to include all the variable assignments. 
 
