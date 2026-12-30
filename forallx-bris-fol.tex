@@ -1829,9 +1829,10 @@ Formulas are constructed by starting with these and using either our TFL connect
 	
 	We can also display the construction of formulas by with braces, where we also indicate the main connective of the braced part of the sentence with a red dot. 
 	
-		\begin{scopeexample}
-\begin{center}
-		\(\tikzmarknode{lpar}{\almostinvisibleopenbracket}%
+		\begin{center}
+\begin{scopeexample}
+\centering
+\(\tikzmarknode{lpar}{\almostinvisibleopenbracket}%
 		\tikzmarknode{not}{\enot}%
 		\tikzmarknode{inner_lpar}{(}%
 		\tikzmarknode{Dx}{Dx}%
@@ -1841,9 +1842,9 @@ Formulas are constructed by starting with these and using either our TFL connect
 		\tikzmarknode{if}{\eif}%
 		\tikzmarknode{Lxy}{Lxy}%
 		\tikzmarknode{rpar}{\almostinvisibleclosebracket}%
-		\rule[-4\scopebracedepthunit]{0pt}{0pt}\)
-		\end{center}
-		\begin{tikzpicture}[remember picture,overlay]
+		\)
+\par
+\begin{tikzpicture}[scope overlay]
 			\scopebrace{Dx}
 			\scopebrace{Db}
 			\scopebrace{Lxy}
@@ -1852,6 +1853,7 @@ Formulas are constructed by starting with these and using either our TFL connect
 			\scopefitbracewithcoordinate{lpar}{rpar}{if}[4]
 		\end{tikzpicture}
 \end{scopeexample}
+\end{center}
 		This is exactly as in the case of TFL, the only difference is that the smallest components of the formula have more structure to them: they are predicates applied to names or variables rather than simply the single atomic sentences that we had in TFL.
 
 
@@ -1871,8 +1873,10 @@ FOL also allows us to add quantifiers with variables in the front of a formula w
 	\end{forest}
 \end{center}
 Or indicating this with scope braces:
-		\begin{scopeexample}
-\[		\tikzmarknode{allx}{\forall x}%
+		\begin{center}
+\begin{scopeexample}
+\centering
+\(\displaystyle 		\tikzmarknode{allx}{\forall x}%
 		\tikzmarknode{lpar}{(}%
 		\tikzmarknode{not}{\enot}%
 		\tikzmarknode{inner_lpar}{(}%
@@ -1883,8 +1887,9 @@ Or indicating this with scope braces:
 		\tikzmarknode{if}{\eif}%
 		\tikzmarknode{Lxy}{Lxy}%
 		\tikzmarknode{rpar}{)}%
-		\rule[-4\scopebracedepthunit]{0pt}{0pt}\]
-		\begin{tikzpicture}[remember picture,overlay]
+		\)
+\par
+\begin{tikzpicture}[scope overlay]
 			\scopebrace{Dx}
 			\scopebrace{Db}
 			\scopebrace{Lxy}
@@ -1894,6 +1899,7 @@ Or indicating this with scope braces:
 			\scopefitbracewithcoordinate{allx}{rpar}{allx}[5]
 		\end{tikzpicture}
 \end{scopeexample}
+\end{center}
 		
 
 Note that the quantifier phrase, $\forall x$, does not itself add any new brackets. Brackets are only introduced with the binary connectives: $\eand,\eor,\eif$. 
@@ -1912,21 +1918,23 @@ If our sentence only includes quantifiers and negations and none of these binary
 	\end{forest}
 \end{center}
 Which is also usefully indicated with scope brackets: 
-\begin{scopeexample}
 \begin{center}
-	\(\tikzmarknode{outer_not}{\enot}%
+\begin{scopeexample}
+\centering
+\(\tikzmarknode{outer_not}{\enot}%
 	\tikzmarknode{allx}{\forall x}%
 	\tikzmarknode{inner_not}{\enot}%
 	\tikzmarknode{Hx}{Hx}%
-	\rule[-4\scopebracedepthunit]{0pt}{0pt}\)
-\end{center}
-\begin{tikzpicture}[remember picture,overlay]
+	\)
+\par
+\begin{tikzpicture}[scope overlay]
 	\scopebrace{Hx}
 	\scopefitbracewithcoordinate{inner_not}{Hx}{inner_not}[2]
 	\scopefitbracewithcoordinate{allx}{Hx}{allx}[3]
 	\scopefitbracewithcoordinate{outer_not}{Hx}{outer_not}[4]
 \end{tikzpicture}
 \end{scopeexample}
+\end{center}
 This is a sentence symbolising `Not everything is not happy'. 
 
 We can also add existential quantifiers, and mix up the variables in use, for example: 
@@ -1948,9 +1956,10 @@ We can also add existential quantifiers, and mix up the variables in use, for ex
 	\end{forest}
 \end{center}
 Or indicating this with scope braces:
-\begin{scopeexample}
 \begin{center}
-	\(\tikzmarknode{existsz}{\exists z}%
+\begin{scopeexample}
+\centering
+\(\tikzmarknode{existsz}{\exists z}%
 	\tikzmarknode{lpar}{(}%
 	\tikzmarknode{Hz}{Hz}%
 	\tikzmarknode{and}{\eand}%
@@ -1962,9 +1971,9 @@ Or indicating this with scope braces:
 	\tikzmarknode{Qx}{Qx}%
 	\tikzmarknode{inner_rpar}{)}%
 	\tikzmarknode{rpar}{)}%
-	\rule[-6\scopebracedepthunit]{0pt}{0pt}\)
-\end{center}
-\begin{tikzpicture}[remember picture,overlay]
+	\)
+\par
+\begin{tikzpicture}[scope overlay]
 	\scopebrace{Hz}
 	\scopebrace{Ryz}
 	\scopebrace{Qx}
@@ -1975,6 +1984,7 @@ Or indicating this with scope braces:
 	\scopefitbracewithcoordinate{existsz}{rpar}{existsz}[6]
 \end{tikzpicture}
 \end{scopeexample}
+\end{center}
 If no binary connectives are used, the quantifiers just get stacked on top of one another without no brackets.
 	\begin{center}
 	\begin{forest}
@@ -1991,9 +2001,10 @@ If no binary connectives are used, the quantifiers just get stacked on top of on
 	\end{forest}
 \end{center}
 Or indicating this with scope braces:
-\begin{scopeexample}
 \begin{center}
-	\(\tikzmarknode{existsz}{\exists z}%
+\begin{scopeexample}
+\centering
+\(\tikzmarknode{existsz}{\exists z}%
 	\tikzmarknode{ally}{\forall y}%
 	\tikzmarknode{lpar}{(}%
 	\tikzmarknode{Ryz}{Ryz}%
@@ -2001,9 +2012,9 @@ Or indicating this with scope braces:
 	\tikzmarknode{existsx}{\exists x}%
 	\tikzmarknode{Qx}{Qx}%
 	\tikzmarknode{rpar}{)}%
-	\rule[-5\scopebracedepthunit]{0pt}{0pt}\)
-\end{center}
-\begin{tikzpicture}[remember picture,overlay]
+	\)
+\par
+\begin{tikzpicture}[scope overlay]
 	\scopebrace{Ryz}
 	\scopebrace{Qx}
 	\scopefitbracewithcoordinate{existsx}{Qx}{existsx}[2]
@@ -2012,6 +2023,7 @@ Or indicating this with scope braces:
 	\scopefitbracewithcoordinate{existsz}{rpar}{existsz}[5]
 \end{tikzpicture}
 \end{scopeexample}
+\end{center}
 	
 
 

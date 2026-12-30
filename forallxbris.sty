@@ -520,10 +520,25 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 % Truth-table scope braces. Use \tikzmarknode in a table header to name
 % formula parts, then draw blue braces and green truth-value arrows in an
 % overlay tikzpicture.
-% Keep remembered-position annotations on the same page as their formula/table.
+% This wrapper only keeps each formula/table and its annotations on one page.
+% Put display spacing (e.g. center) outside; use \centering inside if needed.
 \NewDocumentEnvironment{scopeexample}{}
   {\par\noindent\begin{minipage}{\linewidth}}
   {\end{minipage}\par}
+% Keep annotations aligned to remembered table nodes, but reserve their actual
+% depth below the picture baseline. Ignore width and height: the table already
+% supplies those dimensions, and the annotations may extend back over it.
+\newdimen\scopeexampledepth
+\newcommand{\scopeexamplebounds}{%
+  \pgfextracty{\scopeexampledepth}{\pgfpointanchor{current bounding box}{south}}%
+  \ifdim\scopeexampledepth>0pt \scopeexampledepth=0pt\fi
+  \pgfresetboundingbox
+  \path[use as bounding box] (0,0) rectangle (0,\the\scopeexampledepth);
+}
+\tikzset{scope overlay/.style={
+  remember picture, overlay=false, baseline=0pt,
+  execute at end picture={\scopeexamplebounds}
+}}
 \newlength{\scopebracedepthunit}
 \setlength{\scopebracedepthunit}{5pt}
 
