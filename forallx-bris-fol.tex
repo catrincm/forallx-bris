@@ -239,7 +239,8 @@ We can symbolise
 \end{samplesent}
 \begin{center}
 	\begin{forest}
-		[Joe is happy and Katie is sad\\$\ldots {\eand} \ldots$
+translation tree
+[Joe is happy and Katie is sad\\$\slot {\eand} \slot$
 		[Joe is happy\\$Hj$]
 		[Katie is sad\\$Sk$]
 		]
@@ -274,11 +275,12 @@ We can also symbolise more complex sentences, for example:
 \item\label{sent:folcomplex} If Joe is not happy then Katie or Billy is sad.
 \begin{center}
 	\begin{forest}
-		[If Joe is not happy then Katie or Billy is sad\\If \ldots then \ldots\\$\ldots {\eif} \ldots$
-		[Joe is not happy\\It is not the case that \ldots\\${\enot} \ldots$
+translation tree
+[If Joe is not happy then Katie or Billy is sad\\If \ldots then \ldots\\$\slot {\eif} \slot$
+		[Joe is not happy\\It is not the case that \ldots\\${\enot} \slot$
 		[Joe is happy\\$Hj$]
 		]
-		[Katie or Billy is sad\\\ldots or \ldots\\$\ldots {\eor} \ldots$
+		[Katie or Billy is sad\\\ldots or \ldots\\$\slot {\eor} \slot$
 		[Katie is sad\\$Sk$]
 		[Billy is sad\\$Sb$]
 		]
@@ -619,9 +621,10 @@ We just need to think about English ways of filling out these `\ldots'. In this 
 So to symbolise it, we use $\forall x(\ldots\eif \ldots)$, filling the gaps with how we will symbolise `$x$ is a dog' ($Dx$) and `$x$ is energetic' ($Ex$). In our symbolisation tree presentation:
 \begin{center}
 	\begin{forest}
-		[ Every dog is energetic\\
+translation tree
+[ Every dog is energetic\\
 		For all $x$: if \ldots then \ldots\\
-		$\forall x(\ldots\eif\ldots)$
+		$\forall x(\slot\eif\slot)$
 		[$x$ is a dog\\$Dx$]
 		[$x$ is energetic\\$Ex$]
 		]
@@ -656,9 +659,10 @@ In this case:
 So when we're symbolising it we apply our symbolisation strategy and break it up in stages.
 \begin{center}
 	\begin{forest}
-		[Every enthusiastic student is not tired\\
+translation tree
+[Every enthusiastic student is not tired\\
 		For all $x$: if \ldots then \ldots\\
-		$\forall x(\ldots\eif\ldots)$
+		$\forall x(\slot\eif\slot)$
 		[$x$ is an enthusiastic student\\$\almostinvisibleopenbracket Ex\eand Sx\almostinvisibleclosebracket$]
 		[$x$ is not tired\\$\enot Tx$]
 		]
@@ -671,9 +675,10 @@ $$\forall x(Ex\eand Sx\eif \enot Tx)$$
 This can also apply when things get complicated. We make use of all of our symbolisation tricks we learned from TFL. Consider a sentence involving `neither':
 \begin{center}
 	\begin{forest}
-		[All enthusiastic students are neither tired nor bored\\
+translation tree
+[All enthusiastic students are neither tired nor bored\\
 		For all $x$: if \ldots then \ldots\\
-		$\forall x(\ldots\eif\ldots)$
+		$\forall x(\slot\eif\slot)$
 		[$x$ is an enthusiastic student\\$\almostinvisibleopenbracket Ex\eand Sx\almostinvisibleclosebracket$]
 		[$x$ is neither tired nor bored\\$\enot Tx\eand\enot Bx$\\\emph{or: $\enot(Tx\eor Bx)$}]
 		]
@@ -714,10 +719,11 @@ We paraphrase it as
 
 \begin{center}
 	\begin{forest}
-		[Some logician wears a funny hat. \\
+translation tree
+[Some logician wears a funny hat. \\
 		There exists $x$: \ldots\\
-		$\exists x\ldots$
-		[$x$ is a logician who wears a funny hat\\\ldots and \ldots\\$(\ldots\eand\ldots)$
+		$\exists x\slot$
+		[$x$ is a logician who wears a funny hat\\\ldots and \ldots\\$(\slot\eand\slot)$
 		[$x$ is a logician\\$Lx$]
 		[$x$ wears a funny hat\\$Hx$]
 		]
@@ -743,9 +749,10 @@ When using the existential quantifier, $\exists$, we typically find it with $\ea
 \end{samplesent}
 \begin{center}
 	\begin{forest}
-		[There's a coin in my pocket. \\
+translation tree
+[There's a coin in my pocket. \\
 		There exists $x$: \ldots and \ldots\\
-		$\exists x(\ldots\eand \ldots)$
+		$\exists x(\slot\eand \slot)$
 		[$x$ is a coin\\$Cx$]
 		[$x$ is in my pocket\\$Px$]
 		]
@@ -758,9 +765,10 @@ giving $$\exists x(Cx\eand Px)$$
 
 \begin{center}
 	\begin{forest}
-		[Some enthusiastic student is not tired\\
+translation tree
+[Some enthusiastic student is not tired\\
 		There exists $x$:  \ldots and \ldots\\
-		$\exists x(\ldots\eand \ldots)$
+		$\exists x(\slot\eand \slot)$
 		[$x$ is an enthusiastic student\\$Ex\eand Sx$]
 		[$x$ is not tired\\$\enot Tx$]
 		]
@@ -783,11 +791,12 @@ All the sentences we've considered so far have the quantifiers at the beginning 
 This sentence has the form `\ldots but \ldots', which we treat as `\ldots and \ldots'. We then symbolise each of those components separately, then put them back together to provide our symbolisation for this sentence. 
 \begin{center}
 	\begin{forest}
-		[{
-			Finley is not quiet, but some dog is\\\ldots and \ldots\\$\ldots {\eand}\ldots$}
+translation tree
+[{
+			Finley is not quiet, but some dog is\\\ldots and \ldots\\$\slot {\eand}\slot$}
 		[Finley is not quiet\\$\enot Qf$]
-		[Some dog is quiet\\There exists $x$: \ldots and \ldots\\${\exists x}(\ldots\eand\ldots)$
-%		[$x$ is a dog \mainconnectivecolor{and} $x$ is quiet\\$\ldots {\eand} \ldots$
+		[Some dog is quiet\\There exists $x$: \ldots and \ldots\\${\exists x}(\slot\eand\slot)$
+%		[$x$ is a dog \mainconnectivecolor{and} $x$ is quiet\\$\slot {\eand} \slot$
 		[$x$ is a dog\\$Dx$]
 		[$x$ is quiet\\$Qx$]
 		]
@@ -813,8 +822,9 @@ Very similarly, consider:
 
 \begin{center}
 	\begin{forest}
-		[Some dog is quiet but Finley is not\\\ldots and \ldots\\$\ldots {\eand} \ldots$
-		[Some dog is quiet\\There exists $x$: \ldots and \ldots\\${\exists x}(\ldots\eand \ldots)$
+translation tree
+[Some dog is quiet but Finley is not\\\ldots and \ldots\\$\slot {\eand} \slot$
+		[Some dog is quiet\\There exists $x$: \ldots and \ldots\\${\exists x}(\slot\eand \slot)$
 		[$x$ is a dog\\$Dx$]
 		[$x$ is quiet\\$Qx$]
 		]
@@ -834,8 +844,9 @@ Consider:
 We work as follows:
 \begin{center}
 	\begin{forest}
-		[Not every dog is quiet\\It is not the case that \ldots\\$\enot\ldots$
-		[Every dog is quiet\\For all $x$: if \ldots then \ldots\\$\forall x(\ldots\eif\ldots)$
+translation tree
+[Not every dog is quiet\\It is not the case that \ldots\\$\enot\slot$
+		[Every dog is quiet\\For all $x$: if \ldots then \ldots\\$\forall x(\slot\eif\slot)$
 		[$x$ is a dog\\$Dx$]
 		[$x$ is quiet\\$Qx$]
 		]
@@ -856,9 +867,10 @@ Consider
 We will symbolise this with $\forall$. $$\forall x\ldots.$$ Again, we are expecting to see its form $\forall x(\ldots\eif\ldots)$. So we need to think of ways of filling out `\ldots' with parts of English which we can then work on symbolising. 
 \begin{center}
 	\begin{forest}
-		[All vets like Snowball\\
+translation tree
+[All vets like Snowball\\
 		For all $x$:  if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is a vet\\$Vx$]
 		[$x$ likes Snowball\\$Lxs$]
 		]
@@ -872,9 +884,10 @@ Consider
 \end{samplesent}
 \begin{center}
 	\begin{forest}
-		[Some vet likes Snowball\\
+translation tree
+[Some vet likes Snowball\\
 		There exists $x$:   \ldots and \ldots\\
-		$\exists x(\ldots\eand \ldots)$
+		$\exists x(\slot\eand \slot)$
 		[$x$ is a vet\\$Vx$]
 		[$x$ likes Snowball\\$Lxs$]
 		]
@@ -898,9 +911,10 @@ Here's a suggestion:
 So we give:
 \begin{center}
 	\begin{forest}
-		[Charlie likes every animal.\\
+translation tree
+[Charlie likes every animal.\\
 		For all $x$:  if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is an animal\\$Ax$]
 		[Charlie likes $x$\\$Lcx$]
 		]
@@ -929,9 +943,10 @@ Yes:
 We write it out in a symbolisation tree to help keeping track, and then work on symbolising each component. 
 \begin{center}
 	\begin{forest}
-		[Some vet is such that every animal likes them.  \\
+translation tree
+[Some vet is such that every animal likes them.  \\
 		There exists $x$:   \ldots and \ldots\\
-		$\exists x(\ldots\eand \ldots)$
+		$\exists x(\slot\eand \slot)$
 		[$x$ is a vet\\$Vx$]
 		[every animal likes $x$\\?]
 		]
@@ -952,7 +967,8 @@ Now, we have already got variable $x$ in play -- it's the vet -- so we should ch
 In our symbolisation tree:
 \begin{center}
 	\begin{forest}
-		[every animal likes $x$\\{For all $y$, if \ldots then \ldots}\\$\forall y(\ldots\eif\ldots)$
+translation tree
+[every animal likes $x$\\{For all $y$, if \ldots then \ldots}\\$\forall y(\slot\eif\slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lyx$]
 		]
@@ -961,11 +977,12 @@ In our symbolisation tree:
 Putting these together: 
 \begin{center}
 	\begin{forest}
-		[Some vet is such that every animal likes them. \\
+translation tree
+[Some vet is such that every animal likes them. \\
 		There exists $x$:   \ldots and \ldots\\
-		$\exists x(\ldots\eand \ldots)$
+		$\exists x(\slot\eand \slot)$
 		[$x$ is a vet\\$Vx$]
-		[every animal likes $x$\\{For all $y$, if \ldots then \ldots}\\$\forall y(\ldots\eif\ldots)$
+		[every animal likes $x$\\{For all $y$, if \ldots then \ldots}\\$\forall y(\slot\eif\slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lyx$]
 		]
@@ -985,9 +1002,10 @@ Again we can break it down:
 
 \begin{center}
 	\begin{forest}
-		[Every vet likes some animal. \\
+translation tree
+[Every vet likes some animal. \\
 		For all $x$:   if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is a vet\\$Vx$]
 		[$x$ likes some animal\\?]
 		]
@@ -1008,7 +1026,8 @@ But again, $x$ is our vet; so we need to use a different variable, lets use $y$.
 
 \begin{center}
 	\begin{forest}
-		[$x$ likes some animal\\There exists $y$: \ldots and \ldots\\$\exists y(\ldots\eand\ldots)$
+translation tree
+[$x$ likes some animal\\There exists $y$: \ldots and \ldots\\$\exists y(\slot\eand\slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1018,11 +1037,12 @@ But again, $x$ is our vet; so we need to use a different variable, lets use $y$.
 So piecing them together we get
 \begin{center}
 	\begin{forest}
-		[Every vet likes some animal. \\
+translation tree
+[Every vet likes some animal. \\
 		For all $x$:   if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is a vet\\$Vx$]
-		[$x$ likes some animal\\There exists $y$: \ldots and \ldots\\$\exists y(\ldots\eand\ldots)$
+		[$x$ likes some animal\\There exists $y$: \ldots and \ldots\\$\exists y(\slot\eand\slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1081,11 +1101,12 @@ Again we can manage to break it down step by step:
 %Piecing these together we get:
 \begin{center}
 	\begin{forest}
-				[Some vet likes every animal. \\
+translation tree
+[Some vet likes every animal. \\
 				There exists $x$:   \ldots and \ldots\\
-				$\exists x(\ldots\eand \ldots)$
+				$\exists x(\slot\eand \slot)$
 				[$x$ is a vet\\$Vx$]
-		[$x$ likes every animal\\{For all $y$, if \ldots then \ldots}\\$\forall y(\ldots\eif\ldots)$
+		[$x$ likes every animal\\{For all $y$, if \ldots then \ldots}\\$\forall y(\slot\eif\slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1102,11 +1123,12 @@ Consider:
 
 \begin{center}
 	\begin{forest}
-		[Every vet likes some animal. \\
+translation tree
+[Every vet likes some animal. \\
 		For all $x$:   if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is a vet\\$Vx$]
-		[$x$ likes some animal\\There exists $y$ \ldots and \ldots\\$\exists y(\ldots\eand\ldots)$
+		[$x$ likes some animal\\There exists $y$ \ldots and \ldots\\$\exists y(\slot\eand\slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1122,11 +1144,12 @@ So we give: $$\forall x(Vx\eif\exists y(Ay\eand Lxy))$$
 
 \begin{center}
 	\begin{forest}
-		[Every animal is liked by some vet.  \\
+translation tree
+[Every animal is liked by some vet.  \\
 		For all $x$:   if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is an animal\\$Ax$]
-		[$x$ is liked by some vet\\There exists $y$ \ldots and \ldots\\$\exists y(\ldots\eand\ldots)$
+		[$x$ is liked by some vet\\There exists $y$ \ldots and \ldots\\$\exists y(\slot\eand\slot)$
 		[$y$ is a vet\\$Vy$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1143,11 +1166,12 @@ These strategies can be applied with more complicated case
 
 \begin{center}
 	\begin{forest}
-		[Every happy vet likes all calm animals.\\
+translation tree
+[Every happy vet likes all calm animals.\\
 		For all $x$:   if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
+		$\forall x(\slot\eif \slot)$
 		[$x$ is a happy vet\\$Hx\eand Vx$]
-		[$x$ likes all calm animals\\For all $y$ if \ldots then \ldots\\$\forall y(\ldots\eif\ldots)$
+		[$x$ likes all calm animals\\For all $y$ if \ldots then \ldots\\$\forall y(\slot\eif\slot)$
 		[$y$ is a calm animal\\$Cy\eand Ay$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1166,16 +1190,17 @@ The remaining brackets cannot be dropped.
 
 \begin{center}
 	\begin{forest}
-		[Every vet who likes some animal likes every calm animal.\\
+translation tree
+[Every vet who likes some animal likes every calm animal.\\
 		For all $x$:   if \ldots then \ldots\\
-		$\forall x(\ldots\eif \ldots)$
-		[$x$ is vet who likes some animal\\\ldots and \ldots\\$\ldots\eand\ldots$
+		$\forall x(\slot\eif \slot)$
+		[$x$ is vet who likes some animal\\\ldots and \ldots\\$\slot\eand\slot$
 		[$x$ is a vet\\$Vx$]
-		[$x$ likes some animal\\there exists $y$:\ldots and \ldots\\$\exists y(\ldots\eand \ldots)$
+		[$x$ likes some animal\\there exists $y$:\ldots and \ldots\\$\exists y(\slot\eand \slot)$
 		[$y$ is an animal\\$Ay$]
 		[$x$ likes $y$\\$Lxy$]]
 		]
-		[$x$ likes every calm animal\\For all $y$ if \ldots then \ldots\\$\forall y(\ldots\eif\ldots)$
+		[$x$ likes every calm animal\\For all $y$ if \ldots then \ldots\\$\forall y(\slot\eif\slot)$
 		[$y$ is a calm animal\\$Cy\eand Ay$]
 		[$x$ likes $y$\\$Lxy$]
 		]
@@ -1813,9 +1838,10 @@ Formulas are constructed by starting with these and using either our TFL connect
 	
 \begin{center}
 	\begin{forest}
-	[$\almostinvisibleopenbracket\ldots \eif \ldots\almostinvisibleclosebracket$
-		[$\enot \ldots$
-			[$\almostinvisibleopenbracket\ldots \eand \ldots\almostinvisibleclosebracket$
+translation tree
+[$\almostinvisibleopenbracket\slot \eif \slot\almostinvisibleclosebracket$
+		[$\enot \slot$
+			[$\almostinvisibleopenbracket\slot \eand \slot\almostinvisibleclosebracket$
 				[$Dx$]
 				[$Db$]
 			]
@@ -1860,10 +1886,11 @@ Formulas are constructed by starting with these and using either our TFL connect
 FOL also allows us to add quantifiers with variables in the front of a formula we have. We can thus construct $$\forall x(\enot(Dx\eand Db)\eif Lxy)$$ in this process:
 \begin{center}
 	\begin{forest}
-	[$\forall x\ldots$
-	[$\almostinvisibleopenbracket\ldots \eif \ldots\almostinvisibleclosebracket$
-		[$\enot \ldots$
-			[$\almostinvisibleopenbracket\ldots \eand \ldots\almostinvisibleclosebracket$
+translation tree
+[$\forall x\slot$
+	[$\almostinvisibleopenbracket\slot \eif \slot\almostinvisibleclosebracket$
+		[$\enot \slot$
+			[$\almostinvisibleopenbracket\slot \eand \slot\almostinvisibleclosebracket$
 				[$Dx$]
 				[$Db$]
 			]
@@ -1908,9 +1935,10 @@ If our sentence only includes quantifiers and negations and none of these binary
 
 \begin{center}
 	\begin{forest}
-		[$\enot\ldots$
-			[$\forall x\ldots$
-				[$\enot\ldots$
+translation tree
+[$\enot\slot$
+			[$\forall x\slot$
+				[$\enot\slot$
 					[$Hx$]
 				]
 			]
@@ -1940,13 +1968,14 @@ This is a sentence symbolising `Not everything is not happy'.
 We can also add existential quantifiers, and mix up the variables in use, for example: 
 	\begin{center}
 	\begin{forest}
-		[$\exists z\ldots$
-			[$\almostinvisibleopenbracket\ldots\eand\ldots\almostinvisibleclosebracket$
+translation tree
+[$\exists z\slot$
+			[$\almostinvisibleopenbracket\slot\eand\slot\almostinvisibleclosebracket$
 				[$Hz$]
-				[$\forall y\ldots$
-					[$\almostinvisibleopenbracket\ldots\eand\ldots\almostinvisibleclosebracket$
+				[$\forall y\slot$
+					[$\almostinvisibleopenbracket\slot\eand\slot\almostinvisibleclosebracket$
 						[$Ryz$]
-						[$\exists x\ldots$
+						[$\exists x\slot$
 							[$Qx$]
 						]
 					]
@@ -1988,11 +2017,12 @@ Or indicating this with scope braces:
 If no binary connectives are used, the quantifiers just get stacked on top of one another without no brackets.
 	\begin{center}
 	\begin{forest}
-		[$\exists z\ldots$
-			[$\forall y\ldots$
-				[$\almostinvisibleopenbracket\ldots\eand\ldots\almostinvisibleclosebracket$
+translation tree
+[$\exists z\slot$
+			[$\forall y\slot$
+				[$\almostinvisibleopenbracket\slot\eand\slot\almostinvisibleclosebracket$
 					[$Ryz$]
-					[$\exists x\ldots$
+					[$\exists x\slot$
 						[$Qx$]
 					]
 				]

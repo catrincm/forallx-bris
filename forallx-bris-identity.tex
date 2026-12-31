@@ -410,9 +410,10 @@ This is added to the other clauses of what it is to be a sentence as they were g
 
 We can now see that $\forall x (\enot\, x\eid p \eif Opx)$ is a sentence, as it could be constructed as follows:	\begin{center}
 	\begin{forest}
-		[$\forall x (\enot\, x\eid p \eif Opx)$
-			[$(\enot\, c\eid p\eif Opc)$
-				[$\enot\, c\eid p$
+translation tree
+[$\forall x \scopebrace{(\enot\, x\eid p \eif Opx)}$
+			[$(\scopebrace{\enot\, c\eid p}\eif\scopebrace{Opc})$
+				[$\enot\,\scopebrace{c\eid p}$
 					[$c\eid p$]
 				]
 				[$Opc$]

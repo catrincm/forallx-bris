@@ -97,7 +97,8 @@ In particular:
 We will keep track of the stages of our symbolisation in a tree form, which bears a close relationship to the formation tree we've seen already.
 \begin{center}
 	\begin{forest}
-		[You won't get both soup and salad.\\It is not the case that \ldots\\$\enot\ldots$
+translation tree
+[You won't get both soup and salad.\\It is not the case that \ldots\\$\enot\slot$
 		[You will get both soup and salad\\?]]
 	\end{forest}
 \end{center}
@@ -113,7 +114,8 @@ In particular:
 With the sentence `You will get both soup and salad' being true if and only if both `you will get soup' and `you will get salad' are true. It is appropriately governed by $\eand$. 
 \begin{center}
 	\begin{forest}
-		[You will get both soup and salad\\\ldots and \ldots\\$\almostinvisibleopenbracket\ldots {\eand} \ldots\almostinvisibleclosebracket$
+translation tree
+[You will get both soup and salad\\\ldots and \ldots\\$\almostinvisibleopenbracket\slot {\eand} \slot\almostinvisibleclosebracket$
 		[You will get soup\\?]
 		[You will get salad\\?]
 		]
@@ -128,8 +130,9 @@ Both `You will get soup' and `You will get salad' cannot be paraphrased in any o
 We can then build our symbolisation tree:
 \begin{center}
 	\begin{forest}
-		[You won't get both soup and salad.\\It is not the case that \ldots\\$\enot\ldots$
-[You will get both soup and salad\\\ldots and \ldots\\$\almostinvisibleopenbracket\ldots {\eand} \ldots\almostinvisibleclosebracket$
+translation tree
+[You won't get both soup and salad.\\It is not the case that \ldots\\$\enot\slot$
+[You will get both soup and salad\\\ldots and \ldots\\$\almostinvisibleopenbracket\slot {\eand} \slot\almostinvisibleclosebracket$
 [You will get soup\\$S_1$]
 [You will get salad\\$S_2$]
 ]
@@ -139,8 +142,9 @@ We can then build our symbolisation tree:
 Now to obtain the symbolisation of our overall sentence we just need to work back up the tree, replacing \ldots with the determined symbolisation. 
 \begin{center}
 	\begin{forest}
-		[You won't get both soup and salad.\\It is not the case that \ldots\\$\mainconnective{\enot}\textcolor{blue}{(S_1\eand S_2)}$
-		[You will get both soup and salad\\\ldots and \ldots\\$\almostinvisibleopenbracket\textcolor{blue}{S_1} \mainconnective{\eand} \textcolor{blue}{S_2} \almostinvisibleclosebracket$
+translation tree
+[You won't get both soup and salad.\\It is not the case that \ldots\\$\mainconnective{\enot}\scopebrace{\textcolor{blue}{(S_1\eand S_2)}}$
+		[You will get both soup and salad\\\ldots and \ldots\\$\almostinvisibleopenbracket\scopebrace{\textcolor{blue}{S_1}} \mainconnective{\eand} \scopebrace{\textcolor{blue}{S_2}} \almostinvisibleclosebracket$
 		[You will get soup\\$S_1$]
 		[You will get salad\\$S_2$]
 		]
@@ -184,9 +188,10 @@ Consider:
 We apply this strategy to break the sentence down:
 \begin{center}
 	\begin{forest}
-		[If John has a pet then he has a cat or a dog\\If \ldots then \ldots\\$\ldots\eif\ldots$
+translation tree
+[If John has a pet then he has a cat or a dog\\If \ldots then \ldots\\$\slot\eif\slot$
 		[John has a pet\\$P$]
-		[John has a cat or a dog\\\ldots or \ldots\\$\almostinvisibleopenbracket\ldots\eor\ldots\almostinvisibleclosebracket$
+		[John has a cat or a dog\\\ldots or \ldots\\$\almostinvisibleopenbracket\slot\eor\slot\almostinvisibleclosebracket$
 		[John has a cat\\$C$]
 		[John has a dog\\$D$]
 		]]
@@ -195,9 +200,10 @@ We apply this strategy to break the sentence down:
 Which, when we put back together as:
 \begin{center}
 	\begin{forest}
-		[If John has a pet then he has a cat or a dog\\$\textcolor{blue}{P}\mainconnective{\eif}\textcolor{blue}{(C\eor D)}$
+translation tree
+[If John has a pet then he has a cat or a dog\\$\scopebrace{\textcolor{blue}{P}}\mainconnective{\eif}\scopebrace{\textcolor{blue}{(C\eor D)}}$
 		[John has a pet\\$P$]
-		[John has a cat or a dog\\$\almostinvisibleopenbracket\textcolor{blue}{C}\mainconnective{\eor}\textcolor{blue}{D}\almostinvisibleclosebracket$
+		[John has a cat or a dog\\$\almostinvisibleopenbracket\scopebrace{\textcolor{blue}{C}}\mainconnective{\eor}\scopebrace{\textcolor{blue}{D}}\almostinvisibleclosebracket$
 		[John has a cat\\$C$]
 		[John has a dog\\$D$]
 		]]
@@ -218,11 +224,12 @@ Consider
 We can break the sentence down as follows:
 \begin{center}
 	\begin{forest}
-		[If Harry had cake then either Lotta or Karl did not\\If \ldots then \ldots\\$\ldots\eif\ldots$
+translation tree
+[If Harry had cake then either Lotta or Karl did not\\If \ldots then \ldots\\$\slot\eif\slot$
 		[Harry had cake\\$H$]
-		[Either Lotta or Karl did not have cake\\\ldots or \ldots\\$\almostinvisibleopenbracket\ldots\eor\ldots\almostinvisibleclosebracket$
-		[Lotta did not have cake\\It is not the case that \ldots\\$\enot\ldots$[Lotta had cake\\$L$]]
-		[Karl did not have cake\\It is not the case that \ldots\\$\enot\ldots$[Karl had cake\\$K$]]
+		[Either Lotta or Karl did not have cake\\\ldots or \ldots\\$\almostinvisibleopenbracket\slot\eor\slot\almostinvisibleclosebracket$
+		[Lotta did not have cake\\It is not the case that \ldots\\$\enot\slot$[Lotta had cake\\$L$]]
+		[Karl did not have cake\\It is not the case that \ldots\\$\enot\slot$[Karl had cake\\$K$]]
 		]]
 	\end{forest}
 \end{center}
@@ -363,7 +370,8 @@ We will expand this out to:
 \end{samplesent}
 \begin{center}
 	\begin{forest}
-		[Lotta and Karl had cake\\\ldots and \ldots\\$\ldots \eand \ldots$
+translation tree
+[Lotta and Karl had cake\\\ldots and \ldots\\$\slot \eand \slot$
 		[Lotta had cake\\$L$][Karl had cake\\$K$]]
 	\end{forest}
 \end{center}
@@ -393,7 +401,8 @@ We might try to symbolise it as $$B\eand W$$
 
 	\begin{center}
 		\begin{forest}
-			[Fluffy is black and white\\\ldots and \ldots\\$\ldots \eand \ldots$
+translation tree
+[Fluffy is black and white\\\ldots and \ldots\\$\slot \eand \slot$
 			[Fluffy is black\\$B$][Fluffy is white\\$W$]]
 		\end{forest}
 	\end{center}
@@ -418,7 +427,8 @@ Similarly, consider:
 	One might try to break it down as: 
 	\begin{center}
 		\begin{forest}
-			[Adina likes fish and chips\\\ldots and \ldots\\$\ldots \eand \ldots$
+translation tree
+[Adina likes fish and chips\\\ldots and \ldots\\$\slot \eand \slot$
 			[Adina likes fish\\$F$][Adina likes chips\\$C$]]
 		\end{forest}
 	\end{center}
@@ -471,8 +481,9 @@ We will paraphrase it as \begin{samplesent}
 
 \begin{center}
 	\begin{forest}
-		[The information is irretrievable\\It is not the case that \ldots
-		[The information is retrievable\\$R$]]
+translation tree
+[The information is irretrievable\\It is not the case that \ldots\\$\enot\slot$
+[The information is retrievable\\$R$]]
 	\end{forest}
 \end{center}
 So we symbolise it as `$\enot R$' with
@@ -730,7 +741,8 @@ We will appropriately paraphrase it as
 In our symbolisation tree format:
 \begin{center}
 	\begin{forest}
-		[Adam and Barbara are both athletic\\\ldots and \ldots\\$\ldots\eand\ldots$
+translation tree
+[Adam and Barbara are both athletic\\\ldots and \ldots\\$\slot\eand\slot$
 		[Adam is athletic\\$A$]
 		[Barbara is athletic\\$B$]
 		]
@@ -788,9 +800,10 @@ The word `but' sets up a contrast between the first part of the sentence and the
 	We will treat it as just another way of expressing a conjunction `and': 
 	\begin{center}
 		\begin{forest}
-			[Adam is athletic but Barbara is not.\\\ldots and \ldots\\$\ldots\eand\ldots$
+translation tree
+[Adam is athletic but Barbara is not.\\\ldots and \ldots\\$\slot\eand\slot$
 			[Adam is athletic\\$A$]
-			[Barbara is not athletic\\It is not the case that \ldots\\$\enot\ldots$
+			[Barbara is not athletic\\It is not the case that \ldots\\$\enot\slot$
 			[Barbara is athletic\\$B$]]
 			]
 		\end{forest}
@@ -909,8 +922,9 @@ Consider these sentences, which are all paraphrases of one another. Their main (
 Here is a way to paraphrase it and break it down into our standard connectives:
 \begin{center}
 	\begin{forest}
-		[Neither Fatima nor Omar will do their homework\\It is not the case that \ldots\\$\enot\ldots$
-		[Fatima or Omar will do their homework\\\ldots or \ldots \\$\ldots\eor\ldots$
+translation tree
+[Neither Fatima nor Omar will do their homework\\It is not the case that \ldots\\$\enot\slot$
+		[Fatima or Omar will do their homework\\\ldots or \ldots \\$\slot\eor\slot$
 		[Fatima will do her homework\\$F$][Omar will do his homework\\$O$]]]
 	\end{forest}
 \end{center}
@@ -919,10 +933,11 @@ Giving the symbolisation: $$\enot(F\eor O)$$
 There is a completely different but also entirely adequate way to paraphrase it and break it down: 
 \begin{center}
 	\begin{forest}
-		[Neither Fatima nor Omar will do their homework\\\ldots and \ldots\\$\ldots\eand \ldots$
-		[Fatima will not do her homework\\It is not the case that \ldots\\$\enot \ldots$
+translation tree
+[Neither Fatima nor Omar will do their homework\\\ldots and \ldots\\$\slot\eand \slot$
+		[Fatima will not do her homework\\It is not the case that \ldots\\$\enot \slot$
 		[Fatima will do her homework\\$F$]]
-		[Omar will not do his homework\\It is not the case that \ldots\\$\enot \ldots$
+		[Omar will not do his homework\\It is not the case that \ldots\\$\enot \slot$
 		[Omar will do his homework\\$O$]]
 		]
 	\end{forest}

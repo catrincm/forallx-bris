@@ -512,6 +512,25 @@
 \usetikzlibrary{positioning,shapes,arrows,automata,positioning,shapes,shapes.misc,automata,decorations,decorations.pathreplacing,decorations.pathmorphing,shapes.misc,shadows,tikzmark,arrows.meta,calc,fit}
 \RequirePackage{xparse}
 
+% Shared compromise for formula nodes: keep normal inner-math spacing
+% around marked contents. Text-mode nodes retain their original behaviour.
+\NewCommandCopy{\RawTikzmarknode}{\tikzmarknode}
+\RenewDocumentCommand{\tikzmarknode}{O{} m m}{%
+  \ifmmode
+    \mathinner{\RawTikzmarknode[#1]{#2}{#3}}%
+  \else
+    \RawTikzmarknode[#1]{#2}{#3}%
+  \fi}
+\NewCommandCopy{\RawSubnode}{\subnode}
+\RenewDocumentCommand{\subnode}{O{} m m}{%
+  \ifmmode
+    \mathinner{\RawSubnode[#1]{#2}{#3}}%
+  \else
+    \RawSubnode[#1]{#2}{#3}%
+  \fi}
+
+
+
 \tikzset{phantom_shape/.style={thick, fill=black!0, minimum width=30pt, minimum height=30pt}, % TB: renders the shape invisible
 grey_shape/.style={thick, fill=black!20, draw, minimum width=30pt, minimum height=30pt}, % TB: renders a light grey shape with a black outline
 white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum height=30pt} % TB: renders a white shape with a black outline
@@ -540,7 +559,7 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
   execute at end picture={\scopeexamplebounds}
 }}
 \newlength{\scopebracedepthunit}
-\setlength{\scopebracedepthunit}{5pt}
+\setlength{\scopebracedepthunit}{4pt}
 
 \tikzset{
 	every tikzmarknode/.append style={
@@ -555,7 +574,7 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 	scopebrace/.style={
 		decorate,
 		decoration={brace,mirror,amplitude=2pt},
-		line width=1pt,
+		line width=.8pt,
 		color=blue
 	},
 	scopebracemarkmainconnective/.style={
@@ -606,12 +625,40 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 }
 
 % Usage:
-%   \scopebrace{target}
+%   \slot       (inline blank, width \TreeBlankWidth)
+%   \scopebrace{target} (brace under an existing node)
 %   \scopebrace{target}[depth]
 % The default depth is 1. The default brace name is target_brace.
+\newlength{\TreeBlankWidth}
+\setlength{\TreeBlankWidth}{1.5em}
+% Outside trees, an empty scope brace is a self-contained inline picture.
+% A nonempty argument still names an existing node, as in forallxbris.
+\newcounter{blankscopebrace}
+\newcommand{\BlankScopeBracePicture}[1]{%
+  \tikz[baseline=(\BlankScopeName.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (\BlankScopeName)
+      {$\mathstrut\hspace{\TreeBlankWidth}$};
+    \scopebraceHelper{\BlankScopeName}{\BlankScopeName}{#1}{\BlankScopeName}%
+  }}
+\DeclareRobustCommand{\BlankScopeBrace}[1]{%
+  \begingroup
+  \stepcounter{blankscopebrace}%
+  \edef\BlankScopeName{blank-scope-\arabic{blankscopebrace}}%
+  \ifmmode
+    \mathinner{\BlankScopeBracePicture{#1}}%
+  \else
+    \ensuremath{\mathinner{\BlankScopeBracePicture{#1}}}%
+  \fi
+  \endgroup}
 \NewDocumentCommand{\scopebrace}{m O{1}}{%
-	\scopebraceHelper{#1}{#1}{#2}{#1}%
-}
+  \if\relax\detokenize{#1}\relax
+    \BlankScopeBrace{#2}%
+  \else
+    \scopebraceHelper{#1}{#1}{#2}{#1}%
+  \fi}
+
+% Blank formula placeholder, both inside and outside translation trees.
+\DeclareRobustCommand{\slot}{\scopebrace{}}
 
 % Usage:
 %   \scopefitbrace{leftNode}{rightNode}
@@ -676,6 +723,79 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 
 
 
+
+
+
+%    ****************************************
+%    *          TRANSLATION TREES            *
+%    ****************************************
+%
+% Usage: \begin{forest} translation tree [ ... ] \end{forest}
+% In each node, \scopebrace{formula} marks the formula for the next child;
+% Use \slot for a blank. Use one marked part per child.
+% Outside tree-node content, a nonempty argument still names an existing node.
+% Compile twice to resolve the remembered positions.
+
+% Inside node content, \scopebrace{formula} marks parts in reading order.
+% Outside node content, nonempty arguments keep the normal node-name interface.
+% The nth part connects to the nth child, including single-child nodes.
+\newcount\TreePartIndex
+\DeclareRobustCommand{\TreeScopeBrace}[1]{%
+  \global\advance\TreePartIndex by 1
+  \edef\TreePartName{\TreeNodeName-part-\number\TreePartIndex}%
+  \expandafter\TreeMarkedPart\expandafter{\TreePartName}{#1}}
+\newcommand{\TreeMarkedPart}[2]{%
+  \subnode[inner sep=0pt]{#1}{%
+    \if\relax\detokenize{#2}\relax
+      \mathstrut\hspace{\TreeBlankWidth}%
+    \else
+      #2%
+    \fi}\rule[-\dimexpr\scopebracedepthunit+3pt\relax]{0pt}{0pt}}
+\DeclareRobustCommand{\TreeContent}[2]{%
+  \begingroup
+  \def\TreeNodeName{#1}%
+  \let\scopebrace\TreeScopeBrace
+  \global\TreePartIndex=0
+  \subnode[inner sep=0pt]{#1-box}{\shortstack{#2}}%
+  \endgroup}
+% Reuse forallxbris's scope brace helper and its shared drawing style.
+% Single-child branches descend vertically to the top of the child text.
+% Binary (and larger) branches retain their ordinary sloping paths.
+\newcommand{\TreeEdge}[3]{\begin{scope}\pgftransformreset
+  \scopebrace{#1}
+  \ifnum#3=1
+    \draw[scopebrace,decorate=false,shorten >=5pt]
+      (#1_brace-south) -- (#1_brace-south |- #2-box.north);
+  \else
+    \draw[scopebrace,decorate=false,shorten >=5pt]
+      (#1_brace-south) -- (#2-box.north);
+  \fi
+  \end{scope}
+}
+% Align a lone child's centre with its parent's marked formula part.
+% Measure within the parent, so the offset is independent of page position.
+\newdimen\TreeUnaryOffset
+\newcommand{\TreeAlignUnaryChild}{%
+  \begingroup
+  \edef\pgfpictureid{\csname pgf@sh@pi@\forestoption{name}-box\endcsname}%
+  \pgfextractx{\TreeUnaryOffset}{%
+    \pgfpointdiff
+      {\pgfpointanchor{\forestoption{name}-box}{center}}%
+      {\pgfpointanchor{\forestoption{name}-part-1}{center}}}%
+  \xdef\TreeUnaryOffsetValue{\the\TreeUnaryOffset}%
+  \endgroup
+  \forestset{for children={s=\TreeUnaryOffsetValue}}%
+}
+\newcounter{translationtree}
+\forestset{translation tree/.style={
+TeX={\tikzset{every picture/.append style={remember picture}}\stepcounter{translationtree}\edef\TreePrefix{tree-\arabic{translationtree}}},
+for tree={align=center,anchor=north,l sep=9mm,s sep=6mm,
+edge path={\noexpand\TreeEdge
+{\forestOve{\forestove{@parent}}{name}-part-\forestoption{n}}
+{\forestoption{name}}{\forestOve{\forestove{@parent}}{n children}}}},
+before computing xy={for tree={if n children=1{TeX={\TreeAlignUnaryChild}}{}}},
+before typesetting nodes={for tree={name/.expanded={\TreePrefix-\forestoption{name}},content/.process={OOw2{name}{content}{\TreeContent{##1}{##2}}}}}
+}}
 
 
 

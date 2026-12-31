@@ -81,9 +81,10 @@
 		\end{samplesent}
 		\begin{center}
 			\begin{forest}
-				[Every enthusiastic student is not tired\\
+translation tree
+[Every enthusiastic student is not tired\\
 				For all $x$: if \ldots then \ldots\\
-				$\forall x(\ldots\eif\ldots)$
+				$\forall x(\slot\eif\slot)$
 				[$x$ is an enthusiastic student\\$(Ex\eand Sx)$]
 				[$x$ is not tired\\$\enot Tx$]
 				]
@@ -96,11 +97,12 @@
 		
 		\begin{center}
 			\begin{forest}
-				[Every vet likes some animal. \\
+translation tree
+[Every vet likes some animal. \\
 				For all $x$:   if \ldots then \ldots\\
-				$\forall x(\ldots\eif \ldots)$
+				$\forall x(\slot\eif \slot)$
 				[$x$ is a vet\\$Vx$]
-				[$x$ likes some animal\\There exists $y$ \ldots and \ldots\\$\exists y(\ldots\eand\ldots)$
+				[$x$ likes some animal\\There exists $y$ \ldots and \ldots\\$\exists y(\slot\eand\slot)$
 				[$y$ is an animal\\$Ay$]
 				[$x$ likes $y$\\$Lxy$]
 				]
@@ -263,8 +265,9 @@
 	
 	\begin{center}
 		\begin{forest}
-			[No dog is energetic\\Every dog is not energetic\\for all $x$: if\ldots then \ldots\\
-			$\forall x(\ldots\eif\ldots)$
+translation tree
+[No dog is energetic\\Every dog is not energetic\\for all $x$: if\ldots then \ldots\\
+			$\forall x(\slot\eif\slot)$
 			[$x$ is a dog\\$Dx$]
 			[$x$ is not energetic\\$\enot Ex$]
 			]
@@ -274,8 +277,9 @@
 	
 		\begin{center}
 		\begin{forest}
-			[No dog is energetic\\It is not the case that\ldots\\$\enot\ldots$
-			[there exists an energetic dog\\$\exists x(\ldots\eand \ldots)$
+translation tree
+[No dog is energetic\\It is not the case that\ldots\\$\enot\slot$
+			[there exists an energetic dog\\$\exists x(\slot\eand \slot)$
 			[$x$ is a dog\\$Dx$]
 			[$x$ is energetic\\$Ex$]
 			]
@@ -325,23 +329,23 @@
 
 	\begin{center}
 	\begin{forest}
-		[No cat owner likes every dog.\\It is not the case that there exists some $x$ which \ldots and \ldots\\
-		$\enot\exists x(\ldots\eand\ldots)$
+translation tree
+[No cat owner likes every dog.\\It is not the case that there exists some $x$ which \ldots and \ldots\\
+		$\enot\exists x(\slot\eand\slot)$
 		[$x$ is a cat owner\\ $x$ owns a cat\\$\exists y(Cy\eand Oxy)$]
 		[$x$ likes every dog\\$\forall y(Dy\eif Lxy)$]]
-		]
-	\end{forest}
+\end{forest}
 \end{center}offering:
 	$$\enot \exists x(\exists y(Cy\eand Oxy)\eand\forall y(Dy\eif Lxy))$$
 	Alternatively:
 	\begin{center}
 		\begin{forest}
-			[No cat owner likes every dog.\\For all $x$: if \ldots then not \ldots\\
-			$\forall x(\ldots\eif\enot\ldots)$
+translation tree
+[No cat owner likes every dog.\\For all $x$: if \ldots then not \ldots\\
+			$\forall x(\slot\eif\enot\slot)$
 			[$x$ is a cat owner\\$\exists y(Cy\eand Oxy)$]
 			[$x$ likes every dog\\$\forall y(Dy\eif Lxy)$]]
-			]
-		\end{forest}
+\end{forest}
 	\end{center}
 	offering: $$\forall x(\exists y(Cy\eand Oxy)\eif \enot\forall y(Dy\eif Lxy))$$
 

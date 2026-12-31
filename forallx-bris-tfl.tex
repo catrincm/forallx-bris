@@ -1564,8 +1564,9 @@ $$\almostinvisibleopenbracket A\eand B\almostinvisibleclosebracket$$
 So when we write $$\enot(A\eand B)$$ those brackets must no longer be invisible. 
 \begin{center}
 	\begin{forest}
-		[${\enot}\ldots$
-		[$\almostinvisibleopenbracket\ldots{\eand} \ldots\almostinvisibleclosebracket$ [$A$][$B$]]
+translation tree
+[${\enot}\slot$
+		[$\almostinvisibleopenbracket\slot{\eand} \slot\almostinvisibleclosebracket$ [$A$][$B$]]
 		]
 	\end{forest}
 \end{center}
@@ -1577,8 +1578,9 @@ This determining of the order of construction is important when knowing how to r
 We can link to English again:
 \begin{center}
 	\begin{forest}
-		[${\enot}\ldots$\\It is not the case that \ldots
-		[$\almostinvisibleopenbracket\ldots{\eand} \ldots\almostinvisibleclosebracket$\\\ldots and \ldots [$A$\\Alice is happy][$B$\\Beth is happy]]
+translation tree
+[It is not the case that \ldots
+		\\${\enot}\slot$[\ldots and \ldots \\$\almostinvisibleopenbracket\slot{\eand} \slot\almostinvisibleclosebracket$[$A$\\Alice is happy][$B$\\Beth is happy]]
 		]
 	\end{forest}
 \end{center}
@@ -1597,10 +1599,11 @@ $$(A\eor B)\eand \enot(A\eand B)$$
 This sentence is constructed in stages: 
 \begin{center}
 	\begin{forest}
-		[$\almostinvisibleopenbracket\ldots\eand\ldots\almostinvisibleclosebracket$
-		[$\almostinvisibleopenbracket\ldots{\eor} \ldots\almostinvisibleclosebracket$[$A$][$B$]]
-		[${\enot}\ldots$
-		[$\almostinvisibleopenbracket\ldots{\eand} \ldots\almostinvisibleclosebracket$ [$A$][$B$]]
+translation tree
+[$\almostinvisibleopenbracket\slot\eand\slot\almostinvisibleclosebracket$
+		[$\almostinvisibleopenbracket\slot{\eor} \slot\almostinvisibleclosebracket$[$A$][$B$]]
+		[${\enot}\slot$
+		[$\almostinvisibleopenbracket\slot{\eand} \slot\almostinvisibleclosebracket$ [$A$][$B$]]
 		]
 		]
 	\end{forest}
@@ -1610,10 +1613,11 @@ $$\underbrace{(A\eor B)}\eand \underbrace{\enot\underbrace{(A\eand B)}}$$
 It can be read as:
 \begin{center}
 	\begin{forest}
-		[$\almostinvisibleopenbracket\ldots\eand\ldots\almostinvisibleclosebracket$\\\ldots and \ldots
-		[$\almostinvisibleopenbracket\ldots{\eor} \ldots\almostinvisibleclosebracket$\\\ldots or \ldots[$A$\\Alice is happy][$B$\\Beth is happy]]
-		[${\enot}\ldots$\\It is not the case that \ldots
-		[$\almostinvisibleopenbracket\ldots{\eand} \ldots\almostinvisibleclosebracket$\\\ldots and \ldots [$A$\\Alice is happy][$B$\\Beth is happy]]
+translation tree
+[\ldots and \ldots
+		\\$\almostinvisibleopenbracket\slot\eand\slot\almostinvisibleclosebracket$[\ldots or \ldots\\$\almostinvisibleopenbracket\slot{\eor} \slot\almostinvisibleclosebracket$[$A$\\Alice is happy][$B$\\Beth is happy]]
+		[It is not the case that \ldots
+		\\${\enot}\slot$[\ldots and \ldots \\$\almostinvisibleopenbracket\slot{\eand} \slot\almostinvisibleclosebracket$[$A$\\Alice is happy][$B$\\Beth is happy]]
 		]
 		]
 	\end{forest}
@@ -1634,8 +1638,9 @@ Consider $$(A\eand B)\eor C$$
 It is formed as:
 \begin{center}
 \begin{forest}
-[$\almostinvisibleopenbracket \ldots\eor\ldots\almostinvisibleclosebracket$
-[$\almostinvisibleopenbracket \ldots\eand \ldots\almostinvisibleclosebracket$
+translation tree
+[$\almostinvisibleopenbracket \slot\eor\slot\almostinvisibleclosebracket$
+[$\almostinvisibleopenbracket \slot\eand \slot\almostinvisibleclosebracket$
 [$A$][$B$]]
 [$C$]
 ]
@@ -1645,9 +1650,10 @@ We can also indicate with braces $$\underbrace{(A\eand B)}\eor {C}$$
 We can link it with English:
 \begin{center}
 \begin{forest}
-[$\almostinvisibleopenbracket \ldots\eor\ldots\almostinvisibleclosebracket$\\\ldots or \ldots
-[$\almostinvisibleopenbracket \ldots\eand \ldots\almostinvisibleclosebracket$\\\ldots and \ldots
-[$A$\\Alice is happy][$B$\\Beth is happy]]
+translation tree
+[\ldots or \ldots
+\\$\almostinvisibleopenbracket \slot\eor\slot\almostinvisibleclosebracket$[\ldots and \ldots
+\\$\almostinvisibleopenbracket \slot\eand \slot\almostinvisibleclosebracket$[$A$\\Alice is happy][$B$\\Beth is happy]]
 [$C$\\Charlie is happy]
 ]
 \end{forest}
