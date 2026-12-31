@@ -4,6 +4,7 @@
 
 % Package options: allow loading specialized style variants
 % Usage: \RequirePackage[textbook]{forallxbris}
+% Without a version option, provide commands without document-wide styling.
 
 % Use boolean flags for each integrated style variant
 \newif\ifforallx@textbook
@@ -11,12 +12,13 @@
 \newif\ifforallx@exam
 \newif\ifforallx@beamer
 \newif\ifforallx@handout
+\newif\ifforallx@styled
 
-\DeclareOption{textbook}{\forallx@textbooktrue}
-\DeclareOption{problemsheets}{\forallx@problemsheetstrue}
-\DeclareOption{exam}{\forallx@examtrue}
-\DeclareOption{beamer}{\forallx@beamertrue}
-\DeclareOption{handout}{\forallx@handouttrue}
+\DeclareOption{textbook}{\forallx@textbooktrue\forallx@styledtrue}
+\DeclareOption{problemsheets}{\forallx@problemsheetstrue\forallx@styledtrue}
+\DeclareOption{exam}{\forallx@examtrue\forallx@styledtrue}
+\DeclareOption{beamer}{\forallx@beamertrue\forallx@styledtrue}
+\DeclareOption{handout}{\forallx@handouttrue\forallx@styledtrue}
 \DeclareOption*{\PackageWarning{forallxbris}{Unknown option `\CurrentOption' ignored}}
 \ProcessOptions\relax
 
@@ -35,9 +37,12 @@
 \RequirePackage{rotating}
 \RequirePackage{xcolor}
 \RequirePackage{tabularx}
-\usepackage[textsize=footnotesize,obeyFinal,backgroundcolor=white,bordercolor=gray!20,linecolor=gray!20]{todonotes} % use "\PassOptionsToPackage{disable}{todonotes}" to disable in a document
+\ifforallx@styled
+\RequirePackage[textsize=footnotesize,obeyFinal,backgroundcolor=white,bordercolor=gray!20,linecolor=gray!20]{todonotes}
+\fi % use "\PassOptionsToPackage{disable}{todonotes}" to disable in a document
 \RequirePackage{mathtools}
 \RequirePackage{xspace} % CCM for metavars
+\ifforallx@styled
 \RequirePackage[l2tabu, orthodox]{nag}
 \RequirePackage[cal=boondoxo]{mathalfa}
 \RequirePackage[english]{babel}
@@ -67,6 +72,11 @@
 
 
 
+\else
+% Semantic brackets without selecting a document-wide math font.
+\RequirePackage{stmaryrd}
+\fi % document-version fonts, language and links
+
 %    ****************************************
 %    *            LOGICAL SYMBOLS           *
 %    ****************************************
@@ -80,7 +90,9 @@
 % are given below.
 %
 \let\oldtherefore\therefore
+\ifforallx@styled
 \renewcommand\therefore{\ensuremath{\oldtherefore}}
+\fi
 %\newcommand\therefore{\text{Therefore}}
 
 % disjunction
@@ -134,7 +146,9 @@
 \newcommand*{\script}[1]{\ensuremath{\mathcal{#1}}}
 
 \providecommand{\meta}[1]{\ensuremath{#1}} % TB: used for all metavariables
-\renewcommand*{\meta}[1]{\ensuremath{#1}} % TB: used for all metavariables
+\ifforallx@styled
+\renewcommand*{\meta}[1]{\ensuremath{#1}}
+\fi % TB: used for all metavariables
 \newcommand{\metaX}{\ensuremath{X}\xspace}
 \newcommand{\metaY}{\ensuremath{Y}\xspace}
 \newcommand{\metaZ}{\ensuremath{Z}\xspace}
@@ -183,7 +197,9 @@
 \newcommand*{\define}[1]{\textsc{\lowercase{\color{leadbeater}#1}}}
 
 
+\ifforallx@styled
 \renewcommand{\emptyset}{\varnothing}
+\fi
 
 
 %    ****************************************
@@ -222,9 +238,11 @@
 
 \RequirePackage{forest}
 
+\ifforallx@styled
 \forestset{
 	every tree node/.style={anchor=north}
 }
+\fi
 
 
 
@@ -242,6 +260,7 @@
 \newcommand{\conc}{\item[$\therefore$]  }
 
 
+\ifforallx@styled
 % Beamer: do NOT use enumitem (conflicts). Everyone else: use enumitem with textbook settings.
 \ifforallx@beamer
 
@@ -285,7 +304,7 @@
 		\setbeamercolor{block body}{parent=normal text,use=block title,bg=block title.bg!20!bg, fg=black}
 	}
 	\newenvironment{highlighted}{\begin{block}{}}{\end{block}}
-	\newenvironment{definition}{%
+	\ProvideDocumentEnvironment{definition}{}{%
 		\begin{block}{Definition}
 	}{%
 		\end{block}
@@ -371,6 +390,23 @@
 
 
 
+\else
+% With no version selected, these helpers follow the class's ordinary lists.
+% Existing user environments (in particular theorem definitions) are retained.
+\ProvideDocumentEnvironment{samplesent}{}{\begin{enumerate}}{\end{enumerate}}
+\ProvideDocumentEnvironment{compactlist}{}{\begin{enumerate}}{\end{enumerate}}
+\ProvideDocumentEnvironment{earg}{}{\begin{itemize}}{\end{itemize}}
+\ProvideDocumentEnvironment{ebullet}{}{\begin{itemize}}{\end{itemize}}
+\ProvideDocumentEnvironment{ekeylist}{}{\begin{description}}{\end{description}}
+\ProvideDocumentEnvironment{ekey}{}{\begin{ekeylist}}{\end{ekeylist}}
+\ProvideDocumentEnvironment{interp}{}{\begin{ekey}}{\end{ekey}}
+\ProvideDocumentEnvironment{problemslist}{}{\begin{enumerate}}{\end{enumerate}}
+\ProvideDocumentEnvironment{factoidboxe}{}{\begin{quote}}{\end{quote}}
+\ProvideDocumentEnvironment{highlighted}{}{\begin{quote}}{\end{quote}}
+\providecommand{\factoidbox}[1]{\begin{factoidboxe}#1\end{factoidboxe}}
+\providecommand{\ekeylabel}[1]{\ensuremath{#1}:}
+\fi % document-version list and box styling
+
 %    ****************************************
 %    *             TRUTH TABLES             *
 %    ****************************************
@@ -416,7 +452,7 @@
 
 
 
-\RequirePackage[table]{xcolor}
+\RequirePackage{colortbl}
 \newcommand{\varassigncline}[1]{\arrayrulecolor{gray!40}\cline{#1}\arrayrulecolor{black}}
 
 %    ****************************************
@@ -515,14 +551,14 @@
 % Shared compromise for formula nodes: keep normal inner-math spacing
 % around marked contents. Text-mode nodes retain their original behaviour.
 \NewCommandCopy{\RawTikzmarknode}{\tikzmarknode}
-\RenewDocumentCommand{\tikzmarknode}{O{} m m}{%
+\NewDocumentCommand{\forallx@mathmarknode}{O{} m m}{%
   \ifmmode
     \mathinner{\RawTikzmarknode[#1]{#2}{#3}}%
   \else
     \RawTikzmarknode[#1]{#2}{#3}%
   \fi}
 \NewCommandCopy{\RawSubnode}{\subnode}
-\RenewDocumentCommand{\subnode}{O{} m m}{%
+\NewDocumentCommand{\forallx@mathsubnode}{O{} m m}{%
   \ifmmode
     \mathinner{\RawSubnode[#1]{#2}{#3}}%
   \else
@@ -530,6 +566,15 @@
   \fi}
 
 
+
+% Leave host node commands unchanged when no document version is selected.
+% Package-owned formula helpers use the spacing wrappers explicitly below.
+\ifforallx@styled
+\RenewDocumentCommand{\tikzmarknode}{O{} m m}{%
+  \forallx@mathmarknode[#1]{#2}{#3}}
+\RenewDocumentCommand{\subnode}{O{} m m}{%
+  \forallx@mathsubnode[#1]{#2}{#3}}
+\fi
 
 \tikzset{phantom_shape/.style={thick, fill=black!0, minimum width=30pt, minimum height=30pt}, % TB: renders the shape invisible
 grey_shape/.style={thick, fill=black!20, draw, minimum width=30pt, minimum height=30pt}, % TB: renders a light grey shape with a black outline
@@ -561,11 +606,10 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 \newlength{\scopebracedepthunit}
 \setlength{\scopebracedepthunit}{4pt}
 
+\ifforallx@styled
+\tikzset{every tikzmarknode/.append style={inner sep=0pt,outer sep=0pt}}
+\fi
 \tikzset{
-	every tikzmarknode/.append style={
-		inner sep=0pt,
-		outer sep=0pt
-	},
 	trutharrow/.style={
 		-{Stealth[length=3pt]},
 		line width=0.3pt,
@@ -712,7 +756,7 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
 % vertical depth for that brace without adding horizontal width.
 \newcounter{minibrace}
 \NewDocumentCommand{\minibrace}{m}{%
-	\tikzmarknode{braced}{#1}%
+	\forallx@mathmarknode[inner sep=0pt,outer sep=0pt]{braced}{#1}%
 	\makebox[0pt][l]{%
 		\tikz[remember picture, overlay]{%
 			\scopebrace{braced}%
@@ -745,7 +789,7 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
   \edef\TreePartName{\TreeNodeName-part-\number\TreePartIndex}%
   \expandafter\TreeMarkedPart\expandafter{\TreePartName}{#1}}
 \newcommand{\TreeMarkedPart}[2]{%
-  \subnode[inner sep=0pt]{#1}{%
+  \forallx@mathsubnode[inner sep=0pt]{#1}{%
     \if\relax\detokenize{#2}\relax
       \mathstrut\hspace{\TreeBlankWidth}%
     \else
@@ -756,7 +800,7 @@ white_shape/.style={thick, fill=black!0, draw, minimum width=30pt, minimum heigh
   \def\TreeNodeName{#1}%
   \let\scopebrace\TreeScopeBrace
   \global\TreePartIndex=0
-  \subnode[inner sep=0pt]{#1-box}{\shortstack{#2}}%
+  \forallx@mathsubnode[inner sep=0pt]{#1-box}{\shortstack{#2}}%
   \endgroup}
 % Reuse forallxbris's scope brace helper and its shared drawing style.
 % Single-child branches descend vertically to the top of the child text.
@@ -801,7 +845,9 @@ before typesetting nodes={for tree={name/.expanded={\TreePrefix-\forestoption{na
 
 \RequirePackage{tikzpeople} % CCM for disjunctive reasoning eg
 
+\ifforallx@styled
 \tikzset{every label/.style={align=center}, every node/.style={align=center}}
+\fi
 
 	\tikzset{
 invisible/.style={opacity=0,text opacity=0},
